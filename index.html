@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PixelCraft Studio - веб-студия цифрового дизайна и разработки. Форма обратной связи и прайс-лист услуг.">
+  <title>PixelCraft Studio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      color: #333333;
+      background-color: #f9fbfd;
+    }
+
+    a {
+      color: #6b21a8;
+      text-decoration: none;
+    }
+
+
+    .site-header {
+      background-color: #1e1b4b;
+      color: #ffffff;
+      padding: 15px 40px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      display: block;
+      width: 45px;
+      height: 45px;
+      object-fit: contain;
+      background-color: #ffffff;
+      border-radius: 6px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+
+    .brand-accent {
+      color: #a855f7;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-list a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-list a:hover {
+      color: #c084fc;
+    }
+
+
+    .page {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      padding: 35px;
+      margin-bottom: 35px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    h1 {
+      color: #1e1b4b;
+      margin-top: 0;
+      margin-bottom: 5px;
+      font-size: 32px;
+      padding-bottom: 5px;
+    }
+
+    h2 {
+      color: #1e1b4b;
+      margin-top: 0;
+      font-size: 26px;
+      padding-bottom: 5px;
+    }
+
+    h3 {
+      color: #1e1b4b;
+      font-size: 18px;
+      margin-top: 25px;
+      margin-bottom: 15px;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 14px;
+    }
+
+    .list {
+      padding-left: 20px;
+      margin-bottom: 25px;
+    }
+
+    .list li {
+      margin-bottom: 6px;
+    }
+
+
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      background-color: #ffffff;
+    }
+
+    .price-table caption {
+      caption-side: top;
+      text-align: left;
+      font-weight: bold;
+      padding-bottom: 10px;
+      color: #475569;
+    }
+
+    .price-table thead tr {
+      background-color: #1e1b4b;
+      color: #ffffff;
+    }
+
+    .price-table th,
+    .price-table td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    .price-table th {
+      font-weight: bold;
+    }
+
+    .price-table tbody tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .price-table tbody tr:hover {
+      background-color: #f5f3ff;
+    }
+
+    .price-table tfoot tr {
+      background-color: #f1f5f9;
+      font-weight: 500;
+    }
+
+    .price-table tfoot td {
+      padding: 12px 14px;
+      text-align: center;
+      color: #334155;
+    }
+
+    .price-table .col-actions {
+      width: 130px;
+    }
+
+    .empty-note {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: #64748b;
+    }
+
+
+    .btn {
+      display: inline-block;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: bold;
+      padding: 10px 18px;
+      border: 1px solid transparent;
+      border-radius: 0;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-purple {
+      background-color: #7c3aed;
+      color: #ffffff;
+    }
+
+    .btn-purple:hover {
+      background-color: #6b21a8;
+    }
+
+    .btn-dark {
+      background-color: #1e1b4b;
+      color: #ffffff;
+      padding: 10px 20px;
+    }
+
+    .btn-dark:hover {
+      background-color: #2e2a6e;
+    }
+
+    .btn-delete {
+      background-color: #ffffff;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      font-size: 13px;
+      padding: 6px 12px;
+    }
+
+    .btn-delete:hover {
+      background-color: #b91c1c;
+      border-color: #b91c1c;
+      color: #ffffff;
+    }
+
+
+    .form-box {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 20px;
+      margin: 15px 0 25px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 20px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      display: block;
+      color: #1e1b4b;
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .req {
+      color: #b91c1c;
+    }
+
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="number"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      color: #333333;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 0;
+      padding: 10px 12px;
+      outline: none;
+    }
+
+    .field textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: #7c3aed;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+    }
+
+    .field input.invalid,
+    .field select.invalid,
+    .field textarea.invalid {
+      border: 2px solid #dc2626;
+      background-color: #fef2f2;
+    }
+
+    .field input.invalid:focus,
+    .field select.invalid:focus,
+    .field textarea.invalid:focus {
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18);
+    }
+
+    .field-error {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: #b91c1c;
+    }
+
+    .checkbox-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: #333333;
+      font-weight: normal;
+      cursor: pointer;
+    }
+
+    .checkbox-line input {
+      width: 18px;
+      height: 18px;
+      margin: 3px 0 0;
+      accent-color: #7c3aed;
+      flex: none;
+    }
+
+    .status {
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 15px;
+      border-left: 4px solid transparent;
+    }
+
+    .status.is-error {
+      background-color: #fef2f2;
+      border-left-color: #dc2626;
+      color: #991b1b;
+    }
+
+    .status.is-success {
+      background-color: #ecfdf5;
+      border-left-color: #059669;
+      color: #065f46;
+    }
+
+    .status.is-info {
+      background-color: #eef2ff;
+      border-left-color: #4f46e5;
+      color: #3730a3;
+    }
+
+
+    .address {
+      font-style: normal;
+      margin-top: 15px;
+      line-height: 1.8;
+    }
+
+    .address p {
+      margin: 6px 0;
+    }
+
+    .address a {
+      color: #6b21a8;
+      text-decoration: none;
+    }
+
+    .address a:hover {
+      text-decoration: underline;
+    }
+
+    .site-footer {
+      background-color: #0f172a;
+      color: #94a3b8;
+      padding: 25px 40px;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .to-top {
+      color: #c084fc;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: bold;
+      border-bottom: 1px dashed #c084fc;
+    }
+
+    .socials {
+      display: flex;
+      gap: 15px;
+    }
+
+    .socials a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    @media (max-width: 760px) {
+      .site-header {
+        padding: 15px 20px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      h2 {
+        font-size: 22px;
+      }
+
+      .price-table th,
+      .price-table td {
+        padding: 8px 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <header class="site-header">
+    <div class="header-inner">
+
+      <div class="brand-block">
+        <img class="logo" src="logo.png" alt="Логотип PixelCraft Studio" width="45" height="45">
+        <span class="brand">PixelCraft <span class="brand-accent">Studio</span></span>
+      </div>
+
+      <nav>
+        <ul class="nav-list">
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#feedback">Обратная связь</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="page">
+
+    <section id="services" class="card">
+      <h1>Услуги</h1>
+
+      <h3>Основные услуги:</h3>
+      <ol class="list">
+        <li>Разработка корпоративных сайтов</li>
+        <li>Создание интернет-магазинов</li>
+        <li>UX/UI-дизайн интерфейсов</li>
+        <li>SEO-оптимизация</li>
+        <li>Техническая поддержка сайтов</li>
+      </ol>
+
+      <h3>Стоимость услуг:</h3>
+
+      <form id="serviceForm" class="form-box" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="serviceName">Название услуги <span class="req">*</span></label>
+            <input type="text" id="serviceName" name="serviceName" placeholder="Например, Лендинг под ключ">
+            <p class="field-error" id="serviceNameError" hidden></p>
+          </div>
+          <div class="field">
+            <label for="servicePrice">Стоимость, RUB <span class="req">*</span></label>
+            <input type="number" id="servicePrice" name="servicePrice" min="0" step="0.01" placeholder="25000">
+            <p class="field-error" id="servicePriceError" hidden></p>
+          </div>
+          <div class="field">
+            <label for="serviceTerm">Срок выполнения <span class="req">*</span></label>
+            <input type="text" id="serviceTerm" name="serviceTerm" placeholder="7 дней">
+            <p class="field-error" id="serviceTermError" hidden></p>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-purple">Добавить услугу</button>
+      </form>
+
+      <div id="serviceStatus" class="status" role="status" aria-live="polite" hidden></div>
+
+      <table id="servicesTable" class="price-table">
+        <caption>Прайс-лист на услуги</caption>
+        <thead>
+          <tr>
+            <th scope="col">Услуга</th>
+            <th scope="col">Стоимость</th>
+            <th scope="col">Срок выполнения</th>
+            <th scope="col" class="col-actions">Действия</th>
+          </tr>
+        </thead>
+        <tbody id="servicesBody">
+          <tr>
+            <td>Корпоративный сайт</td>
+            <td>от 60 000 RUB</td>
+            <td>30 дней</td>
+            <td><button type="button" class="btn btn-delete" data-action="delete">Удалить</button></td>
+          </tr>
+          <tr>
+            <td>Интернет-магазин</td>
+            <td>от 120 000 RUB</td>
+            <td>45 дней</td>
+            <td><button type="button" class="btn btn-delete" data-action="delete">Удалить</button></td>
+          </tr>
+          <tr>
+            <td>UX/UI-дизайн</td>
+            <td>от 35 000 RUB</td>
+            <td>14 дней</td>
+            <td><button type="button" class="btn btn-delete" data-action="delete">Удалить</button></td>
+          </tr>
+          <tr>
+            <td>SEO-оптимизация</td>
+            <td>от 20 000 RUB</td>
+            <td>30 дней</td>
+            <td><button type="button" class="btn btn-delete" data-action="delete">Удалить</button></td>
+          </tr>
+          <tr>
+            <td>Техническая поддержка</td>
+            <td>от 8 000 RUB/месяц</td>
+            <td>постоянно</td>
+            <td><button type="button" class="btn btn-delete" data-action="delete">Удалить</button></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4">
+              <b>Цены являются ориентировочными и уточняются после обсуждения проекта.</b><br>
+              Дополнительные услуги предоставляются по индивидуальному запросу клиента.
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <p id="servicesEmpty" class="empty-note" hidden>Список услуг пуст. Добавьте первую услугу через форму выше.</p>
+
+      <div>
+        <a href="#feedback" class="btn btn-purple">Обсудить проект</a>
+      </div>
+    </section>
+
+    <section id="feedback" class="card">
+      <h2>Обратная связь</h2>
+      <p>Оставьте заявку: ответим в течение рабочего дня. Поля со звёздочкой обязательны.</p>
+
+      <form id="feedbackForm" novalidate>
+
+        <div id="feedbackStatus" class="status" role="alert" aria-live="polite" hidden></div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Имя <span class="req">*</span></label>
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="Например, Анна">
+            <p class="field-error" id="nameError" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email <span class="req">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="anna@mail.ru">
+            <p class="field-error" id="emailError" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="topic">Тема сообщения <span class="req">*</span></label>
+            <select id="topic" name="topic">
+              <option value="">Выберите тему</option>
+              <option value="order">Заказ услуги</option>
+              <option value="question">Вопрос</option>
+              <option value="offer">Предложение</option>
+              <option value="other">Другое</option>
+            </select>
+            <p class="field-error" id="topicError" hidden></p>
+          </div>
+
+          <div class="field field-full">
+            <label for="message">Сообщение <span class="req">*</span></label>
+            <textarea id="message" name="message" rows="5" placeholder="Опишите задачу: тип сайта, сроки, бюджет"></textarea>
+            <p class="field-error" id="messageError" hidden></p>
+          </div>
+
+          <div class="field field-full">
+            <label class="checkbox-line" for="consent">
+              <input type="checkbox" id="consent" name="consent">
+              <span>Согласен на обработку персональных данных <span class="req">*</span></span>
+            </label>
+            <p class="field-error" id="consentError" hidden></p>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-purple">Отправить</button>
+      </form>
+    </section>
+
+    <section id="contacts" class="card">
+      <h2>Контакты</h2>
+
+      <address class="address">
+        <p><strong>Адрес:</strong> г. Москва, ул. Новая, д. 15</p>
+        <p><strong>Телефон:</strong> <a href="tel:+74951234567">+7 (495) 123-45-67</a></p>
+        <p><strong>Электронная почта:</strong> <a href="mailto:info@pixelcraft.ru">info@pixelcraft.ru</a></p>
+        <p><strong>Сайт:</strong> <a href="https://www.pixelcraft-studio.ru" target="_blank" rel="noopener noreferrer">www.pixelcraft-studio.ru</a></p>
+      </address>
+
+      <p style="margin-top: 20px;">
+        <a href="#feedback" class="btn btn-dark">Связаться с нами</a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+
+      <div>
+        <a href="#top" class="to-top">
+          Наверх
+        </a>
+      </div>
+
+      <div class="socials">
+        <a href="https://vk.com/" target="_blank" rel="noopener noreferrer">VK</a>
+        <a href="https://t.me/" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+
+      <p class="footer-copy">
+        &copy; 2026 PixelCraft Studio. Все права защищены.
+      </p>
+
+    </div>
+  </footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var FEEDBACK_KEY = 'pixelcraftFeedback';
+
+  function readStore(key) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function writeStore(key, value) {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function setFieldError(field, box, message) {
+    if (message) {
+      field.classList.add('invalid');
+      field.setAttribute('aria-invalid', 'true');
+      box.textContent = message;
+      box.hidden = false;
+    } else {
+      field.classList.remove('invalid');
+      field.removeAttribute('aria-invalid');
+      box.textContent = '';
+      box.hidden = true;
+    }
+  }
+
+  function showStatus(box, message, type) {
+    box.textContent = message;
+    box.className = 'status is-' + type;
+    box.hidden = false;
+  }
+
+  function hideStatus(box) {
+    box.textContent = '';
+    box.hidden = true;
+  }
+
+  function plural(count, one, few, many) {
+    var mod10 = count % 10;
+    var mod100 = count % 100;
+    if (mod10 === 1 && mod100 !== 11) {
+      return one;
+    }
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
+      return few;
+    }
+    return many;
+  }
+
+
+  var feedbackForm = document.getElementById('feedbackForm');
+  var feedbackStatus = document.getElementById('feedbackStatus');
+  var nameInput = document.getElementById('name');
+  var emailInput = document.getElementById('email');
+  var topicSelect = document.getElementById('topic');
+  var messageInput = document.getElementById('message');
+  var consentInput = document.getElementById('consent');
+  var submitted = false;
+
+  var TOPICS = ['order', 'question', 'offer', 'other'];
+
+  var checks = [
+    {
+      field: nameInput,
+      box: document.getElementById('nameError'),
+      validate: function () {
+        var value = nameInput.value.trim();
+        if (value === '') {
+          return 'Введите имя';
+        }
+        if (value.length < 2) {
+          return 'Имя должно содержать минимум 2 символа';
+        }
+        return '';
+      }
+    },
+    {
+      field: emailInput,
+      box: document.getElementById('emailError'),
+      validate: function () {
+        var value = emailInput.value.trim();
+        if (value === '') {
+          return 'Введите email';
+        }
+        if (!/^[^\s@]+@[^\s@]+$/.test(value)) {
+          return 'Email должен содержать символ @, например anna@mail.ru';
+        }
+        return '';
+      }
+    },
+    {
+      field: topicSelect,
+      box: document.getElementById('topicError'),
+      validate: function () {
+        return TOPICS.indexOf(topicSelect.value) === -1 ? 'Выберите тему сообщения' : '';
+      }
+    },
+    {
+      field: messageInput,
+      box: document.getElementById('messageError'),
+      validate: function () {
+        var value = messageInput.value.trim();
+        if (value === '') {
+          return 'Введите сообщение';
+        }
+        if (value.length < 10) {
+          return 'Сообщение должно содержать минимум 10 символов, сейчас ' + value.length;
+        }
+        return '';
+      }
+    },
+    {
+      field: consentInput,
+      box: document.getElementById('consentError'),
+      validate: function () {
+        return consentInput.checked ? '' : 'Подтвердите согласие на обработку персональных данных';
+      }
+    }
+  ];
+
+  function restoreFeedback() {
+    var saved = readStore(FEEDBACK_KEY);
+    if (!saved) {
+      return;
+    }
+    if (typeof saved.name === 'string') {
+      nameInput.value = saved.name;
+    }
+    if (typeof saved.email === 'string') {
+      emailInput.value = saved.email;
+    }
+    if (TOPICS.indexOf(saved.topic) !== -1) {
+      topicSelect.value = saved.topic;
+    }
+    if (typeof saved.message === 'string') {
+      messageInput.value = saved.message;
+    }
+    consentInput.checked = saved.consent === true;
+
+    showStatus(feedbackStatus, 'Мы сохранили вашу форму.', 'info');
+  }
+
+  feedbackForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    submitted = true;
+
+    var problems = [];
+    checks.forEach(function (item) {
+      var message = item.validate();
+      setFieldError(item.field, item.box, message);
+      if (message) {
+        problems.push(item.field.id);
+      }
+    });
+
+    if (problems.length > 0) {
+      showStatus(
+        feedbackStatus,
+        'Проверьте форму: ' + problems.length + ' ' + plural(problems.length, 'поле', 'поля', 'полей') + ' с ошибкой.',
+        'error'
+      );
+      var firstInvalid = feedbackForm.querySelector('.invalid');
+      if (firstInvalid) {
+        firstInvalid.focus();
+      }
+      return;
+    }
+
+    var data = {
+      name: nameInput.value.trim(),
+      email: emailInput.value.trim(),
+      topic: topicSelect.value,
+      topicText: topicSelect.options[topicSelect.selectedIndex].text,
+      message: messageInput.value.trim(),
+      consent: consentInput.checked,
+      sentAt: new Date().toISOString()
+    };
+
+    var saved = writeStore(FEEDBACK_KEY, data);
+
+    feedbackForm.reset();
+    checks.forEach(function (item) {
+      setFieldError(item.field, item.box, '');
+    });
+
+    if (saved) {
+      showStatus(feedbackStatus, 'Спасибо, ' + data.name + '! Сообщение отправлено и сохранено.', 'success');
+    } else {
+      showStatus(
+        feedbackStatus,
+        'Спасибо, ' + data.name + '! Сообщение отправлено, но браузер запретил сохранение в localStorage.',
+        'info'
+      );
+    }
+    nameInput.focus();
+  });
+
+  checks.forEach(function (item) {
+    var recheck = function () {
+      var message = item.validate();
+      if (submitted || message === '') {
+        setFieldError(item.field, item.box, message);
+      }
+    };
+    item.field.addEventListener('input', recheck);
+    item.field.addEventListener('change', recheck);
+    item.field.addEventListener('blur', function () {
+      if (submitted) {
+        recheck();
+      }
+    });
+  });
+
+  restoreFeedback();
+
+  var serviceForm = document.getElementById('serviceForm');
+  var serviceStatus = document.getElementById('serviceStatus');
+  var servicesBody = document.getElementById('servicesBody');
+  var servicesEmpty = document.getElementById('servicesEmpty');
+
+  var serviceChecks = [
+    {
+      field: document.getElementById('serviceName'),
+      box: document.getElementById('serviceNameError'),
+      validate: function () {
+        return this.field.value.trim() === '' ? 'Введите название услуги' : '';
+      }
+    },
+    {
+      field: document.getElementById('servicePrice'),
+      box: document.getElementById('servicePriceError'),
+      validate: function () {
+        var value = this.field.value.trim();
+        if (value === '') {
+          return 'Укажите стоимость';
+        }
+        var price = Number(value);
+        if (isNaN(price) || price <= 0) {
+          return 'Стоимость должна быть числом больше нуля';
+        }
+        return '';
+      }
+    },
+    {
+      field: document.getElementById('serviceTerm'),
+      box: document.getElementById('serviceTermError'),
+      validate: function () {
+        return this.field.value.trim() === '' ? 'Укажите срок выполнения' : '';
+      }
+    }
+  ];
+
+  function formatPrice(price) {
+    var parts = price.toFixed(2).split('.');
+    var integer = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    var fraction = parts[1] === '00' ? '' : ',' + parts[1];
+    return integer + fraction + ' RUB';
+  }
+
+  function updateServicesEmpty() {
+    servicesEmpty.hidden = servicesBody.rows.length > 0;
+  }
+
+  function createDeleteButton() {
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'btn btn-delete';
+    button.setAttribute('data-action', 'delete');
+    button.textContent = 'Удалить';
+    return button;
+  }
+
+  serviceForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    hideStatus(serviceStatus);
+
+    var hasError = false;
+    serviceChecks.forEach(function (item) {
+      var message = item.validate();
+      setFieldError(item.field, item.box, message);
+      if (message) {
+        hasError = true;
+      }
+    });
+    if (hasError) {
+      return;
+    }
+
+    var name = serviceChecks[0].field.value.trim();
+    var price = Number(serviceChecks[1].field.value.trim());
+    var term = serviceChecks[2].field.value.trim();
+
+    var row = document.createElement('tr');
+    [name, formatPrice(price), term].forEach(function (text) {
+      var cell = document.createElement('td');
+      cell.textContent = text;
+      row.appendChild(cell);
+    });
+
+    var actionsCell = document.createElement('td');
+    actionsCell.appendChild(createDeleteButton());
+    row.appendChild(actionsCell);
+
+    servicesBody.appendChild(row);
+    updateServicesEmpty();
+
+    serviceForm.reset();
+    serviceChecks.forEach(function (item) {
+      setFieldError(item.field, item.box, '');
+    });
+
+    showStatus(serviceStatus, 'Услуга "' + name + '" добавлена в таблицу.', 'success');
+    serviceChecks[0].field.focus();
+  });
+
+  serviceChecks.forEach(function (item) {
+    item.field.addEventListener('input', function () {
+      if (item.validate() === '') {
+        setFieldError(item.field, item.box, '');
+      }
+    });
+  });
+
+  servicesBody.addEventListener('click', function (event) {
+    var button = event.target.closest('button[data-action="delete"]');
+    if (!button) {
+      return;
+    }
+    var row = button.closest('tr');
+    if (!row) {
+      return;
+    }
+    var name = row.cells[0].textContent;
+    row.remove();
+    updateServicesEmpty();
+    showStatus(serviceStatus, 'Услуга "' + name + '" удалена.', 'info');
+  });
+
+  updateServicesEmpty();
+})();
+</script>
+
+</body>
+</html>
